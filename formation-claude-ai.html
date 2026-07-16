@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Formation Complète Claude.ai — Guide pour grands débutants</title>
+<meta name="description" content="Maîtriser le Chat, les Projets et les Artifacts de Claude.ai, du premier clic à l'autonomie complète. Formation gratuite pour grands débutants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15213B;
+    --ink-soft:#3B4664;
+    --paper:#F6F2E7;
+    --paper-deep:#EEE7D6;
+    --card:#FFFDF7;
+    --teal:#0E6E64;
+    --teal-deep:#0A4F49;
+    --teal-pale:#DDEDE9;
+    --gold:#E29D2B;
+    --gold-pale:#FBEAC9;
+    --brick:#A6392C;
+    --brick-pale:#F3DCD5;
+    --line:rgba(21,33,59,0.14);
+    --radius-s:10px;
+    --radius-m:16px;
+    --radius-l:26px;
+    --shadow:0 10px 30px -14px rgba(21,33,59,0.28);
+    --maxw:1180px;
+    --space-1:0.5rem;
+    --space-2:1rem;
+    --space-3:1.5rem;
+    --space-4:2.5rem;
+    --space-5:4rem;
+    --space-6:6rem;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Libre Franklin', sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;}
+  a{color:inherit;}
+  .container{max-width:var(--maxw); margin:0 auto; padding:0 1.75rem;}
+  h1,h2,h3,h4{font-family:'Fraunces', serif; margin:0; color:var(--ink); font-weight:600; letter-spacing:-0.01em;}
+  p{margin:0 0 1em 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    font-weight:600;
+  }
+  .icon{width:1em;height:1em; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0;}
+
+  /* ===== Skip link ===== */
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--ink); color:var(--paper); padding:0.75rem 1.25rem; z-index:200; border-radius:0 0 8px 0;}
+  .skip-link:focus{left:0;}
+
+  /* ===== Header ===== */
+  header.site{
+    position:sticky; top:0; z-index:100;
+    background:rgba(246,242,231,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-inner{display:flex; align-items:center; justify-content:space-between; padding:0.9rem 1.75rem; max-width:var(--maxw); margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:0.65rem; font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; text-decoration:none;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px; background:var(--teal); color:var(--paper);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:700; font-size:1.1rem;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,0.18);
+  }
+  .brand small{display:block; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.65rem; letter-spacing:0.08em; color:var(--ink-soft); text-transform:uppercase;}
+  .header-actions{display:flex; align-items:center; gap:0.75rem;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem; font-weight:600; letter-spacing:0.02em;
+    padding:0.7rem 1.15rem; border-radius:999px; border:1.5px solid var(--ink); cursor:pointer;
+    display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none; background:transparent; color:var(--ink);
+    transition:transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    min-height:44px;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+  .btn-primary{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .btn-primary:hover{background:var(--teal-deep); border-color:var(--teal-deep);}
+  .btn-gold{background:var(--gold); border-color:var(--gold); color:var(--ink);}
+  .btn-gold:hover{background:#c9861f; border-color:#c9861f;}
+  .menu-toggle{display:none; background:none; border:none; cursor:pointer; padding:0.5rem; min-height:44px; min-width:44px; color:var(--ink);}
+
+  /* ===== Layout with spine ===== */
+  .app{display:flex;}
+  .spine{
+    width:96px; flex-shrink:0; position:sticky; top:64px; align-self:flex-start;
+    height:calc(100vh - 64px); overflow-y:auto; padding:1.5rem 0 3rem;
+    border-right:1px solid var(--line);
+    scrollbar-width:thin;
+  }
+  .spine::-webkit-scrollbar{width:6px;}
+  .spine::-webkit-scrollbar-thumb{background:var(--line); border-radius:6px;}
+  .spine-progress{position:sticky; top:0; height:3px; background:var(--paper-deep); margin:0 1rem 1.25rem;}
+  .spine-progress-fill{height:100%; width:0%; background:var(--teal); border-radius:3px; transition:width 120ms linear;}
+  .spine-list{list-style:none; margin:0; padding:0;}
+  .spine-item a{
+    display:flex; flex-direction:column; align-items:center; gap:0.3rem; text-decoration:none;
+    padding:0.65rem 0.4rem; color:var(--ink-soft); border-left:3px solid transparent; text-align:center;
+    transition:color 160ms ease, border-color 160ms ease, background 160ms ease;
+  }
+  .spine-item a:hover{background:var(--paper-deep);}
+  .spine-item a:focus-visible{outline:3px solid var(--teal); outline-offset:-3px;}
+  .spine-num{font-family:'IBM Plex Mono', monospace; font-size:0.95rem; font-weight:600;}
+  .spine-label{font-size:0.58rem; letter-spacing:0.02em; line-height:1.2; text-transform:uppercase; font-weight:600;}
+  .spine-item.active a{color:var(--teal-deep); border-left-color:var(--teal); background:var(--teal-pale);}
+
+  main{flex:1; min-width:0;}
+
+  /* ===== Hero ===== */
+  .hero{padding:5rem 0 4rem; position:relative; overflow:hidden;}
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:0.5rem; background:var(--card); border:1px solid var(--line);
+    padding:0.4rem 0.9rem; border-radius:999px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--teal-deep); margin-bottom:1.75rem; box-shadow:var(--shadow);
+  }
+  .hero h1{font-size:clamp(2.6rem, 6vw, 4.6rem); line-height:0.98; max-width:15ch;}
+  .hero h1 em{font-style:italic; color:var(--teal-deep); font-weight:500;}
+  .hero-sub{font-size:clamp(1.05rem,2vw,1.3rem); color:var(--ink-soft); max-width:46ch; margin:1.5rem 0 2.25rem;}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:0.9rem; margin-bottom:2.25rem;}
+  .hero-note{
+    display:flex; gap:0.75rem; align-items:flex-start; max-width:56ch; font-size:0.88rem; color:var(--ink-soft);
+    border-left:3px solid var(--gold); padding-left:1rem;
+  }
+  .hero-note .icon{margin-top:0.15rem; color:var(--gold);}
+
+  /* ===== Sections generic ===== */
+  section{padding:var(--space-6) 0;}
+  section.tight{padding:var(--space-5) 0;}
+  .section-head{max-width:62ch; margin-bottom:var(--space-4);}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem); margin-top:0.6rem;}
+  .section-head p{color:var(--ink-soft); font-size:1.05rem; margin-top:0.9rem;}
+
+  /* ===== Intro cards ===== */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-m); padding:1.75rem;
+  }
+  .card h3{font-size:1.15rem; margin-bottom:0.65rem;}
+  .card p{color:var(--ink-soft); font-size:0.96rem; margin-bottom:0;}
+  .card .icon-wrap{width:42px; height:42px; border-radius:10px; background:var(--teal-pale); color:var(--teal-deep); display:flex; align-items:center; justify-content:center; margin-bottom:1rem;}
+  .card .icon-wrap .icon{width:22px; height:22px;}
+
+  /* ===== Sommaire grid ===== */
+  .toc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;}
+  .toc-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-m); padding:1.4rem 1.5rem;
+    text-decoration:none; color:var(--ink); display:flex; gap:1rem; align-items:flex-start;
+    transition:transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+  .toc-card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--teal);}
+  .toc-card:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+  .toc-num{font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--teal-deep); font-size:0.95rem; flex-shrink:0; padding-top:0.15rem;}
+  .toc-card h4{font-size:1.02rem; margin-bottom:0.35rem;}
+  .toc-card p{font-size:0.86rem; color:var(--ink-soft); margin:0;}
+
+  /* ===== Chapter blocks ===== */
+  .chapter{border-top:1px solid var(--line); padding:var(--space-6) 0;}
+  .chapter-head{display:flex; gap:1.5rem; align-items:flex-start; margin-bottom:2.5rem;}
+  .chapter-num{
+    font-family:'Fraunces', serif; font-weight:600; font-size:3.2rem; color:var(--teal-pale);
+    -webkit-text-stroke:1.5px var(--teal); line-height:1; flex-shrink:0; min-width:80px;
+  }
+  .chapter-head h2{font-size:clamp(1.7rem,3vw,2.3rem);}
+  .chapter-body{max-width:74ch;}
+  .chapter-body h3{font-size:1.25rem; margin:2rem 0 0.85rem;}
+  .chapter-body h4{font-size:1rem; margin:1.5rem 0 0.5rem; font-family:'Libre Franklin',sans-serif; font-weight:700; color:var(--teal-deep); text-transform:uppercase; font-size:0.82rem; letter-spacing:0.04em;}
+  .chapter-body p{color:var(--ink-soft); font-size:1.02rem;}
+  .chapter-body ul{padding-left:1.3rem; color:var(--ink-soft); margin:0 0 1.1rem;}
+  .chapter-body li{margin-bottom:0.5rem;}
+  .chapter-body li::marker{color:var(--teal);}
+
+  .callout{
+    display:flex; gap:0.85rem; align-items:flex-start; padding:1.1rem 1.3rem; border-radius:var(--radius-s);
+    margin:1.5rem 0; font-size:0.95rem;
+  }
+  .callout .icon{width:20px; height:20px; margin-top:0.15rem; flex-shrink:0;}
+  .callout-tip{background:var(--gold-pale); color:#5C4110;}
+  .callout-tip .icon{color:var(--gold);}
+  .callout-warn{background:var(--brick-pale); color:#5C241B;}
+  .callout-warn .icon{color:var(--brick);}
+  .callout strong{display:block; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.3rem;}
+
+  .example{
+    background:var(--ink); color:var(--paper); border-radius:var(--radius-m); padding:1.5rem 1.6rem; margin:1.5rem 0;
+    position:relative;
+  }
+  .example-label{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:#9AB8B3; margin-bottom:0.7rem; display:flex; align-items:center; gap:0.5rem;}
+  .example p{color:#F2EFE4; font-family:'IBM Plex Mono', monospace; font-size:0.9rem; line-height:1.6; margin:0;}
+
+  table.data{
+    width:100%; border-collapse:collapse; margin:1.5rem 0 1rem; font-size:0.92rem; background:var(--card);
+    border-radius:var(--radius-m); overflow:hidden; box-shadow:var(--shadow);
+  }
+  table.data th, table.data td{padding:0.85rem 1.1rem; text-align:left; border-bottom:1px solid var(--line);}
+  table.data th{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; background:var(--teal-deep); color:var(--paper);}
+  table.data tr:last-child td{border-bottom:none;}
+  table.data tr:hover td{background:var(--paper-deep);}
+  .table-wrap{overflow-x:auto;}
+
+  .type-grid{display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; margin:1.5rem 0;}
+  .type-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-s); padding:1rem 1.2rem;}
+  .type-card h5{margin:0 0 0.3rem; font-family:'Libre Franklin',sans-serif; font-size:0.92rem; font-weight:700;}
+  .type-card p{margin:0; font-size:0.84rem; color:var(--ink-soft);}
+
+  /* ===== Prompts section ===== */
+  .filters{display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:2rem;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:0.76rem; font-weight:600; padding:0.5rem 1rem; border-radius:999px;
+    border:1.5px solid var(--line); background:var(--card); cursor:pointer; color:var(--ink-soft); min-height:38px;
+    transition:all 160ms ease;
+  }
+  .chip:hover{border-color:var(--teal);}
+  .chip.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .chip:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+  .prompt-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1.1rem;}
+  .prompt-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-m); padding:1.4rem;
+    display:flex; flex-direction:column; gap:0.9rem;
+  }
+  .prompt-card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;}
+  .prompt-tag{font-family:'IBM Plex Mono', monospace; font-size:0.66rem; letter-spacing:0.06em; text-transform:uppercase; background:var(--teal-pale); color:var(--teal-deep); padding:0.25rem 0.6rem; border-radius:6px; white-space:nowrap;}
+  .prompt-text{font-size:0.94rem; color:var(--ink); flex-grow:1; margin:0;}
+  .copy-btn{
+    align-self:flex-start; display:inline-flex; align-items:center; gap:0.4rem; font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem; font-weight:600; background:none; border:1px solid var(--line); border-radius:8px; padding:0.5rem 0.8rem;
+    cursor:pointer; color:var(--ink-soft); min-height:38px; transition:all 160ms ease;
+  }
+  .copy-btn:hover{border-color:var(--teal); color:var(--teal-deep);}
+  .copy-btn.copied{background:var(--teal); color:var(--paper); border-color:var(--teal);}
+  .copy-btn:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+  .copy-btn .icon{width:14px;height:14px;}
+
+  /* ===== Glossary ===== */
+  .glossary-grid{display:grid; grid-template-columns:1fr 1fr; gap:0.5rem 2.5rem;}
+  .gloss-item{padding:1.1rem 0; border-bottom:1px solid var(--line);}
+  .gloss-item dt{font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:0.95rem; color:var(--teal-deep); margin-bottom:0.35rem;}
+  .gloss-item dd{margin:0; color:var(--ink-soft); font-size:0.9rem;}
+
+  /* ===== Conclusion ===== */
+  .conclusion{background:var(--ink); color:var(--paper); border-radius:var(--radius-l); padding:3.5rem; margin:0 0 var(--space-6);}
+  .conclusion h2{color:var(--paper); font-size:clamp(1.8rem,3.4vw,2.5rem);}
+  .conclusion p{color:#C9D4CF; max-width:60ch;}
+  .resources{display:flex; flex-wrap:wrap; gap:0.9rem; margin-top:2rem;}
+  .resource-pill{
+    display:flex; align-items:center; gap:0.55rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18);
+    padding:0.75rem 1.1rem; border-radius:999px; font-size:0.85rem; font-family:'IBM Plex Mono', monospace; color:var(--paper);
+  }
+  .resource-pill .icon{color:var(--gold); width:16px; height:16px;}
+
+  footer.site{padding:3rem 0 4rem; text-align:center;}
+  footer.site p{color:var(--ink-soft); font-size:0.85rem; margin:0;}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1024px){
+    .grid-3{grid-template-columns:1fr;}
+    .toc-grid{grid-template-columns:1fr 1fr;}
+    .prompt-grid{grid-template-columns:1fr;}
+    .type-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:860px){
+    .spine{
+      position:fixed; top:auto; bottom:0; left:0; right:0; width:100%; height:auto; max-height:60vh;
+      background:var(--paper); border-top:1px solid var(--line); border-right:none; padding:0.75rem 0 1rem;
+      transform:translateY(100%); transition:transform 220ms ease; z-index:150; box-shadow:0 -10px 30px rgba(0,0,0,0.15);
+    }
+    .spine.open{transform:translateY(0);}
+    .spine-progress{margin:0 1rem 0.75rem;}
+    .spine-list{display:flex; flex-wrap:wrap; gap:0.25rem; padding:0 0.75rem; max-height:48vh; overflow-y:auto;}
+    .spine-item{flex:1 1 30%;}
+    .spine-item a{border-left:none; border-radius:8px;}
+    .spine-item.active a{border-left:none;}
+    .menu-toggle{display:flex; align-items:center; justify-content:center;}
+    .app{display:block;}
+    main{padding-bottom:4rem;}
+    .toc-grid{grid-template-columns:1fr;}
+    .chapter-head{flex-direction:column; gap:0.5rem;}
+    .chapter-num{font-size:2.2rem;}
+    .glossary-grid{grid-template-columns:1fr;}
+    .conclusion{padding:2.25rem 1.5rem;}
+  }
+  @media (max-width:520px){
+    .hero{padding:3rem 0 2.5rem;}
+    section{padding:3.5rem 0;}
+    .header-actions .btn span.long{display:none;}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Aller au contenu principal</a>
+
+<header class="site">
+  <div class="site-inner">
+    <a href="#top" class="brand" aria-label="Retour en haut">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>
+        La Formation Complète
+        <small>Claude.ai — édition juillet 2026</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="#sommaire"><span class="long">Voir le </span>sommaire</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le sommaire" aria-expanded="false" aria-controls="spine">
+        <svg class="icon" viewBox="0 0 24 24" width="22" height="22"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="app" id="top">
+  <nav class="spine" id="spine" aria-label="Navigation des chapitres">
+    <div class="spine-progress"><div class="spine-progress-fill" id="spineFill"></div></div>
+    <ul class="spine-list" id="spineList">
+      <li class="spine-item"><a href="#intro"><span class="spine-num">00</span><span class="spine-label">Intro</span></a></li>
+      <li class="spine-item"><a href="#ch1"><span class="spine-num">01</span><span class="spine-label">Compte</span></a></li>
+      <li class="spine-item"><a href="#ch2"><span class="spine-num">02</span><span class="spine-label">Tarifs</span></a></li>
+      <li class="spine-item"><a href="#ch3"><span class="spine-num">03</span><span class="spine-label">Les bases</span></a></li>
+      <li class="spine-item"><a href="#ch4"><span class="spine-num">04</span><span class="spine-label">Prompts</span></a></li>
+      <li class="spine-item"><a href="#ch5"><span class="spine-num">05</span><span class="spine-label">Fichiers</span></a></li>
+      <li class="spine-item"><a href="#ch6"><span class="spine-num">06</span><span class="spine-label">Projets</span></a></li>
+      <li class="spine-item"><a href="#ch7"><span class="spine-num">07</span><span class="spine-label">Artifacts</span></a></li>
+      <li class="spine-item"><a href="#ch8"><span class="spine-num">08</span><span class="spine-label">Perso.</span></a></li>
+      <li class="spine-item"><a href="#ch9"><span class="spine-num">09</span><span class="spine-label">Plus</span></a></li>
+      <li class="spine-item"><a href="#ch10"><span class="spine-num">10</span><span class="spine-label">Sécurité</span></a></li>
+      <li class="spine-item"><a href="#ch11"><span class="spine-num">11</span><span class="spine-label">20 prompts</span></a></li>
+      <li class="spine-item"><a href="#ch12"><span class="spine-num">12</span><span class="spine-label">Glossaire</span></a></li>
+      <li class="spine-item"><a href="#ch13"><span class="spine-num">13</span><span class="spine-label">Conclusion</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          Édition de juillet 2026
+        </span>
+        <h1>La formation complète <em>Claude.ai</em></h1>
+        <p class="hero-sub">Maîtriser le Chat, les Projets et les Artifacts — du premier clic à l'autonomie complète. Un guide pour grands débutants : aucune connaissance préalable requise.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#ch1">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Commencer le chapitre 1
+          </a>
+          <a class="btn" href="#sommaire">Parcourir les 13 chapitres</a>
+        </div>
+        <p class="hero-note">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>Les fonctionnalités de claude.ai évoluent régulièrement. Certains détails (tarifs, limites, boutons) peuvent avoir légèrement changé depuis la rédaction : en cas de doute, le centre d'aide officiel <strong>support.claude.com</strong> fait toujours foi.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section id="intro" class="tight">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Introduction</span>
+          <h2>Qu'est-ce que Claude.ai ?</h2>
+          <p>Claude est un assistant d'intelligence artificielle conçu par Anthropic, une entreprise américaine fondée par d'anciens chercheurs spécialisés en sécurité de l'IA. Claude.ai est le site (et l'application) qui permet à n'importe qui de discuter avec Claude, gratuitement ou via un abonnement payant.</p>
+          <p>Concrètement, Claude est un peu comme un collaborateur extrêmement cultivé, disponible 24 heures sur 24 : il lit, écrit, résume, code, analyse des documents ou des images, fait des recherches sur le web et crée des documents ou de petites applications à la demande. On lui parle en langage naturel, comme à un collègue — pas besoin de connaître un langage de programmation.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div>
+            <h3>Pourquoi cette formation ?</h3>
+            <p>Elle s'adresse aux grands débutants : vous n'avez jamais utilisé Claude, ou à peine essayé. Elle couvre tout pour devenir autonome — créer un compte, comprendre l'interface, bien formuler vos demandes, organiser votre travail et créer sans coder.</p>
+          </div>
+          <div class="card">
+            <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
+            <h3>Ce qu'elle ne couvre pas</h3>
+            <p>Ce guide se concentre sur claude.ai — le chat, les Projets et les Artifacts. Il ne détaille pas l'API (développeurs), Claude Code (ligne de commande) ni Claude Cowork (agent autonome). Les bases apprises ici resteront valables pour ces outils.</p>
+          </div>
+          <div class="card">
+            <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg></div>
+            <h3>Comment progresser</h3>
+            <p>Gardez cette formation ouverte pendant que vous testez claude.ai en parallèle. C'est en pratiquant, chapitre après chapitre, que les choses deviennent naturelles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOMMAIRE -->
+    <section id="sommaire">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Sommaire</span>
+          <h2>13 chapitres, un seul objectif : l'autonomie</h2>
+          <p>Chaque chapitre se lit indépendamment ou dans l'ordre. Cliquez sur une carte pour y aller directement.</p>
+        </div>
+        <div class="toc-grid">
+          <a class="toc-card" href="#ch1"><span class="toc-num">01</span><div><h4>Créer son compte et découvrir l'interface</h4><p>Inscription, barre latérale, premier message.</p></div></a>
+          <a class="toc-card" href="#ch2"><span class="toc-num">02</span><div><h4>Les plans et tarifs</h4><p>Free, Pro, Max, Team, Enterprise : bien choisir.</p></div></a>
+          <a class="toc-card" href="#ch3"><span class="toc-num">03</span><div><h4>Les bases : bien parler à Claude</h4><p>Spécificité, contexte, itération.</p></div></a>
+          <a class="toc-card" href="#ch4"><span class="toc-num">04</span><div><h4>Techniques de prompt avancées</h4><p>Rôle, few-shot, raisonnement, format.</p></div></a>
+          <a class="toc-card" href="#ch5"><span class="toc-num">05</span><div><h4>Documents et images</h4><p>Joindre, analyser, transcrire, bonnes pratiques.</p></div></a>
+          <a class="toc-card" href="#ch6"><span class="toc-num">06</span><div><h4>Les Projets</h4><p>Organiser son travail, instructions, base de connaissances.</p></div></a>
+          <a class="toc-card" href="#ch7"><span class="toc-num">07</span><div><h4>Les Artifacts</h4><p>Créer documents et mini-outils sans coder.</p></div></a>
+          <a class="toc-card" href="#ch8"><span class="toc-num">08</span><div><h4>Personnaliser Claude</h4><p>Préférences, styles, mémoire, modèles.</p></div></a>
+          <a class="toc-card" href="#ch9"><span class="toc-num">09</span><div><h4>Fonctionnalités complémentaires</h4><p>Recherche web, connecteurs, analyse de données.</p></div></a>
+          <a class="toc-card" href="#ch10"><span class="toc-num">10</span><div><h4>Confidentialité et bon usage</h4><p>Vos données, prudence, usage responsable.</p></div></a>
+          <a class="toc-card" href="#ch11"><span class="toc-num">11</span><div><h4>20 prompts prêts à l'emploi</h4><p>Copiez, adaptez, envoyez.</p></div></a>
+          <a class="toc-card" href="#ch12"><span class="toc-num">12</span><div><h4>Glossaire</h4><p>Les 11 termes à connaître.</p></div></a>
+          <a class="toc-card" href="#ch13"><span class="toc-num">13</span><div><h4>Conclusion et ressources</h4><p>Récapitulatif et liens officiels.</p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH1 -->
+    <section id="ch1" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">01</span><h2>Créer son compte et découvrir l'interface</h2></div>
+        <div class="chapter-body">
+          <h3>1.1 Créer un compte</h3>
+          <ul>
+            <li>Rendez-vous sur claude.ai depuis votre navigateur (Chrome, Safari, Firefox, Edge…).</li>
+            <li>Cliquez sur le bouton d'inscription et choisissez une adresse e-mail, ou connectez-vous avec un compte Google.</li>
+            <li>Si vous utilisez une adresse e-mail, Claude vous envoie un code de vérification à saisir.</li>
+            <li>Vous devez avoir au moins 18 ans, et vous trouver dans un pays où le service est disponible.</li>
+            <li>Aucune carte bancaire n'est demandée pour créer un compte gratuit.</li>
+          </ul>
+          <p>Claude est aussi disponible en application mobile (iOS et Android) et de bureau (Mac et Windows), avec le même compte et le même historique partout.</p>
+
+          <h3>1.2 Découvrir l'interface</h3>
+          <p>Une fois connecté, l'écran se divise en grandes zones :</p>
+          <ul>
+            <li><strong>La barre latérale gauche :</strong> conversations récentes, Projets, et menu du compte.</li>
+            <li><strong>La zone centrale :</strong> la conversation en cours, avec le champ de texte en bas.</li>
+            <li><strong>Le bouton « + » (ou « / ») :</strong> joindre des fichiers, activer des outils, commandes rapides.</li>
+            <li><strong>Le nom du modèle :</strong> affiché sous le champ de texte ou en haut sur mobile.</li>
+          </ul>
+          <p>Quand Claude produit un contenu volumineux et autonome (document, code, page web…), il s'affiche dans un panneau séparé à droite : c'est un <strong>Artifact</strong>. Détails au chapitre 7.</p>
+
+          <h3>1.3 Envoyer votre premier message</h3>
+          <p>Cliquez dans le champ de texte, écrivez votre demande, validez. Commencez simple :</p>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple de premier message</div>
+            <p>Bonjour Claude ! Peux-tu te présenter en trois phrases et me dire ce que tu sais bien faire ?</p>
+          </div>
+          <p>La conversation garde en mémoire tout ce qui a été dit depuis son début : vous pouvez poser une question de suivi, demander une reformulation, approfondir.</p>
+
+          <h3>1.4 Gérer vos conversations</h3>
+          <ul>
+            <li>Chaque nouvelle question sans lien avec la précédente mérite idéalement une nouvelle conversation (« Nouveau chat »).</li>
+            <li>Vos conversations passées restent accessibles dans la barre latérale et se retrouvent par leur titre.</li>
+            <li>Vous pouvez renommer, archiver ou supprimer une conversation depuis son menu contextuel.</li>
+          </ul>
+          <div class="callout callout-warn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>Attention</strong>Une conversation devient plus lente et diluée si elle s'éternise sur des sujets très différents. Ouvrez un nouveau chat pour un nouveau sujet : Claude y sera tout aussi performant, et vous vous y retrouverez plus facilement.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH2 -->
+    <section id="ch2" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">02</span><h2>Les plans et tarifs : bien choisir sa formule</h2></div>
+        <div class="chapter-body">
+          <p>Claude.ai propose plusieurs formules. Les tarifs et limites exacts évoluent régulièrement ; vérifiez toujours <strong>claude.com/pricing</strong> pour les chiffres les plus à jour. Voici la structure telle qu'elle existe mi-2026 :</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Plan</th><th>Prix indicatif</th><th>Pour qui</th></tr></thead>
+              <tbody>
+                <tr><td>Free</td><td>0 €</td><td>Découvrir Claude, usage occasionnel</td></tr>
+                <tr><td>Pro</td><td>≈ 20 $/mois</td><td>Usage régulier, individuel</td></tr>
+                <tr><td>Max 5x</td><td>≈ 100 $/mois</td><td>Usage intensif quotidien</td></tr>
+                <tr><td>Max 20x</td><td>≈ 200 $/mois</td><td>Usage très intensif, professionnels exigeants</td></tr>
+                <tr><td>Team</td><td>à partir de ≈ 25 $/utilisateur/mois</td><td>Petites équipes, collaboration</td></tr>
+                <tr><td>Enterprise</td><td>Sur devis</td><td>Grandes organisations, conformité renforcée</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2.1 Ce qui change réellement entre les plans</h3>
+          <p>Un point souvent mal compris : passer à un plan supérieur n'ajoute pas de fonctionnalités magiques inaccessibles ailleurs. La plupart du temps, cela augmente le volume d'usage possible avant d'atteindre une limite, et donne accès aux modèles les plus puissants sans restriction.</p>
+          <ul>
+            <li>Le plan <strong>Free</strong> permet déjà de discuter, d'utiliser les Projets (jusqu'à 5) et les Artifacts, avec des limites de messages qui se renouvellent toutes les quelques heures.</li>
+            <li>Le plan <strong>Pro</strong> augmente nettement ces limites, garantit un accès prioritaire aux modèles les plus avancés, et ajoute la recherche approfondie dans l'historique.</li>
+            <li>Les plans <strong>Max</strong> multiplient encore la capacité d'usage (5 ou 20 fois celle de Pro).</li>
+            <li><strong>Team</strong> et <strong>Enterprise</strong> ajoutent la gestion multi-utilisateurs, le partage de Projets et des contrôles d'administration.</li>
+          </ul>
+          <div class="callout callout-tip">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a6 6 0 00-4 10.5c.6.6 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.5 1-2.1A6 6 0 0012 2z"/></svg>
+            <div><strong>Astuce</strong>Si vous débutez, commencez sur le plan Free. Vous saurez très vite si vous atteignez régulièrement les limites de messages — c'est le signal le plus fiable pour décider de passer à Pro.</div>
+          </div>
+          <div class="callout callout-warn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>Attention</strong>Les limites d'usage ne sont pas un nombre fixe de messages : elles dépendent de la longueur des conversations, des fichiers joints et du modèle utilisé. Vous recevez un avertissement à l'approche de la limite.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH3 -->
+    <section id="ch3" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">03</span><h2>Les bases : bien parler à Claude</h2></div>
+        <div class="chapter-body">
+          <p>Claude n'a pas besoin d'instructions formatées comme un programme informatique. Le principe de base : parlez-lui comme à un collègue compétent qui découvre votre contexte. Plus vous êtes clair et précis, meilleure sera la réponse.</p>
+
+          <h4>Soyez spécifique</h4>
+          <p>Une demande vague donne une réponse générique. Comparez :</p>
+          <ul>
+            <li><strong>Vague :</strong> « Écris-moi un texte sur le café. »</li>
+            <li><strong>Précis :</strong> « Écris un texte de 150 mots, ton chaleureux, pour la page d'accueil du site d'un petit torréfacteur artisanal à Lomé, qui met en avant des grains locaux. »</li>
+          </ul>
+
+          <h4>Donnez du contexte</h4>
+          <p>Claude ne connaît pas votre situation tant que vous ne la lui décrivez pas : votre métier, votre objectif, votre public, les contraintes à respecter. Un paragraphe de contexte au début du message change souvent complètement la qualité du résultat.</p>
+
+          <h4>Itérez</h4>
+          <p>Ne cherchez pas la réponse parfaite du premier coup. Demandez une première version, puis affinez : « Rends-le plus court », « Adopte un ton plus formel », « Explique cette partie plus simplement ». Claude garde le fil et ajuste sa réponse précédente.</p>
+
+          <h3>3.2 Structurer une demande complexe</h3>
+          <p>Pour une tâche à plusieurs éléments, structurez votre message plutôt que d'écrire un seul bloc :</p>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple de demande structurée</div>
+            <p>Contexte : je prépare un entretien d'embauche pour un poste de chargé de communication.<br><br>Ce que je veux : 5 questions probables avec, pour chacune, un plan de réponse en 3 points.<br><br>Contraintes : réponses orientées secteur associatif, ton confiant mais pas arrogant.</p>
+          </div>
+
+          <h3>3.3 Que peut faire Claude, concrètement ?</h3>
+          <ul>
+            <li><strong>Rédiger et corriger :</strong> e-mails, lettres de motivation, articles, posts, discours.</li>
+            <li><strong>Résumer et expliquer :</strong> un document long, un concept technique, un article complexe.</li>
+            <li><strong>Analyser :</strong> un tableau de données, un contrat, un CV, une image.</li>
+            <li><strong>Coder :</strong> écrire, corriger ou expliquer du code dans la plupart des langages.</li>
+            <li><strong>Faire des recherches :</strong> avec la recherche web activée, Claude cite ses sources.</li>
+            <li><strong>Créer des documents et mini-outils :</strong> via les Artifacts (chapitre 7).</li>
+            <li><strong>Réfléchir avec vous :</strong> brainstorming, décision, relecture critique.</li>
+          </ul>
+
+          <h3>3.4 Les limites à connaître</h3>
+          <div class="callout callout-warn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>Attention</strong>Claude peut se tromper, en particulier sur des faits précis, des chiffres, des noms ou des événements récents. Vérifiez toujours une information importante avant de vous y fier, surtout dans un contexte professionnel, juridique ou médical.</div>
+          </div>
+          <p>Par ailleurs, Claude a une date de coupure de connaissances : au-delà, il ne connaît les événements que s'il effectue une recherche web. S'il semble hésitant sur un sujet très récent, demandez-lui explicitement de chercher sur le web.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH4 -->
+    <section id="ch4" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">04</span><h2>Techniques de prompt pour aller plus loin</h2></div>
+        <div class="chapter-body">
+          <p>Une fois les bases acquises, quelques techniques simples permettent d'obtenir des réponses nettement plus utiles, sans aucune compétence technique.</p>
+
+          <h3>4.1 Donner un rôle à Claude</h3>
+          <p>Demander à Claude d'adopter une posture précise oriente sa façon de répondre :</p>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple</div>
+            <p>Tu es un professeur de mathématiques patient qui explique à un adulte qui a oublié ses bases. Explique-moi les pourcentages comme si je n'y connaissais rien.</p>
+          </div>
+
+          <h3>4.2 Donner des exemples (« few-shot »)</h3>
+          <p>Si vous voulez un format précis, montrez un exemple plutôt que de le décrire longuement :</p>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple</div>
+            <p>Transforme chaque titre en accroche percutante. Exemple : « Guide du jardinage » → « Le jardin dont vos voisins parleront ». Fais la même chose pour : « Recette de pain maison », « Cours de guitare en ligne ».</p>
+          </div>
+
+          <h3>4.3 Demander un raisonnement étape par étape</h3>
+          <p>Pour les problèmes logiques, les calculs ou les décisions complexes, demandez à Claude de détailler son raisonnement avant de conclure. Cela réduit les erreurs et vous permet de vérifier le cheminement :</p>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple</div>
+            <p>Réfléchis étape par étape avant de répondre : si je pars à 8h15 et que le trajet dure 1h40 avec un arrêt de 15 minutes, à quelle heure dois-je repartir pour arriver à 10h ?</p>
+          </div>
+
+          <h3>4.4 Préciser le format de sortie</h3>
+          <p>Indiquez explicitement la forme attendue : tableau, liste à puces, nombre de mots, ton, langue, présence ou non de titres.</p>
+          <ul>
+            <li>« Réponds uniquement par un tableau à 3 colonnes. »</li>
+            <li>« Pas plus de 5 phrases, sans jargon technique. »</li>
+            <li>« Réponds en anglais, ton professionnel mais chaleureux. »</li>
+          </ul>
+
+          <h3>4.5 Demander des clarifications à Claude</h3>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple</div>
+            <p>Je veux que tu m'aides à préparer un plan d'épargne. Avant de répondre, pose-moi les 2 ou 3 questions les plus importantes pour bien cerner ma situation.</p>
+          </div>
+
+          <h3>4.6 Corriger le tir sans repartir de zéro</h3>
+          <p>Si une réponse ne convient pas, inutile de reformuler toute la demande : dites simplement ce qui cloche. « C'est trop long », « Le ton est trop familier », « Tu as mal compris, je voulais dire… ».</p>
+          <div class="callout callout-tip">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a6 6 0 00-4 10.5c.6.6 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.5 1-2.1A6 6 0 0012 2z"/></svg>
+            <div><strong>Astuce</strong>Le bouton « Réessayer » (Retry) permet d'obtenir une nouvelle version de la même réponse si vous voulez simplement une variante, sans avoir à expliquer ce qui n'allait pas.</div>
+          </div>
+
+          <h3>4.7 Extended thinking</h3>
+          <p>Pour les questions les plus complexes (mathématiques avancées, analyse fine, gros problèmes logiques), certains modèles peuvent activer un mode de réflexion étendue, qui prend plus de temps mais améliore la fiabilité du résultat. Selon le modèle, ce mode s'active automatiquement ou se choisit manuellement dans les options du message.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH5 -->
+    <section id="ch5" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">05</span><h2>Travailler avec des documents et des images</h2></div>
+        <div class="chapter-body">
+          <p>Claude ne se limite pas au texte que vous tapez : vous pouvez lui fournir des fichiers et des images à analyser, résumer ou transformer.</p>
+
+          <h3>5.1 Joindre un fichier</h3>
+          <ul>
+            <li>Cliquez sur le bouton « + » à gauche du champ de message.</li>
+            <li>Sélectionnez « Ajouter des photos et fichiers » (ou glissez-déposez directement le fichier).</li>
+            <li>Choisissez un ou plusieurs fichiers depuis votre ordinateur.</li>
+            <li>Ajoutez votre question ou instruction, puis envoyez.</li>
+          </ul>
+          <p>Formats couramment pris en charge : PDF, Word (DOCX), Excel/CSV, texte brut, HTML, ainsi que les images courantes (JPG, PNG…). La taille et le nombre de fichiers acceptés dépendent de votre plan et de la taille du fichier lui-même (généralement jusqu'à 30 Mo par fichier).</p>
+
+          <h3>5.2 Que faire avec un document ?</h3>
+          <ul>
+            <li>Résumer un rapport long en quelques points clés.</li>
+            <li>Extraire des informations précises (dates, montants, clauses) d'un contrat.</li>
+            <li>Comparer deux versions d'un même document.</li>
+            <li>Réécrire, corriger ou traduire un texte existant.</li>
+            <li>Transformer un tableau de données en graphique ou en synthèse commentée.</li>
+          </ul>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple</div>
+            <p>Voici le compte-rendu de notre réunion (fichier joint). Fais-moi une synthèse en 5 points avec, pour chacun, la personne responsable et l'échéance si elle est mentionnée.</p>
+          </div>
+
+          <h3>5.3 Travailler avec des images</h3>
+          <p>Claude peut décrire une image, en extraire du texte (une photo de facture ou un tableau manuscrit), analyser un graphique, ou commenter une capture d'écran.</p>
+          <div class="callout callout-tip">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a6 6 0 00-4 10.5c.6.6 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.5 1-2.1A6 6 0 0012 2z"/></svg>
+            <div><strong>Astuce</strong>Pour une image contenant du texte à transcrire, précisez « Transcris fidèlement tout le texte visible » afin d'éviter que Claude ne résume au lieu de recopier.</div>
+          </div>
+
+          <h3>5.4 Bonnes pratiques</h3>
+          <ul>
+            <li>Nommez vos fichiers clairement avant de les envoyer.</li>
+            <li>Pour un document sensible, relisez la politique de confidentialité et évitez de partager des données que vous ne voulez pas voir traitées par un service en ligne (voir chapitre 10).</li>
+            <li>Un document très volumineux peut être découpé en parties si Claude signale qu'il dépasse la capacité de traitement d'une conversation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH6 -->
+    <section id="ch6" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">06</span><h2>Les Projets : organiser son travail</h2></div>
+        <div class="chapter-body">
+          <p>Les Projets sont des espaces de travail autonomes : chacun regroupe ses propres conversations, ses propres documents de référence et ses propres instructions, sans se mélanger avec le reste de vos discussions. Idéal dès que vous travaillez régulièrement sur un même sujet : un poste, un client, une formation, un livre en cours d'écriture…</p>
+
+          <h3>6.1 Pourquoi utiliser un Projet ?</h3>
+          <ul>
+            <li>Vous évitez de réexpliquer le contexte à chaque nouvelle conversation.</li>
+            <li>Vous centralisez les documents de référence que Claude consultera automatiquement.</li>
+            <li>Vous définissez une bonne fois pour toutes le ton et les consignes à suivre.</li>
+            <li>Sur les plans payants pour organisations, un Projet peut être partagé avec des collègues.</li>
+          </ul>
+
+          <h3>6.2 Créer un Projet</h3>
+          <ul>
+            <li>Dans la barre latérale, cliquez sur « Projets », ou allez sur claude.ai/projects.</li>
+            <li>Cliquez sur « + Nouveau projet ».</li>
+            <li>Donnez-lui un nom précis : préférez « Recherche d'emploi — Communication 2026 » à simplement « Projet 1 ».</li>
+            <li>Ajoutez ensuite les instructions du projet et la base de connaissances.</li>
+          </ul>
+
+          <h3>6.3 Les instructions du projet</h3>
+          <p>Les instructions sont un texte que Claude appliquera à toutes les conversations du projet : rôle à adopter, ton, règles à respecter, format préféré. L'équivalent d'un brief donné une fois pour toutes.</p>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple d'instructions de projet</div>
+            <p>Tu m'aides à rédiger mes candidatures pour des postes de chargé(e) de communication dans le secteur associatif. Ton toujours confiant sans être arrogant. Ne dépasse jamais 400 mots pour une lettre de motivation. Utilise le tutoiement avec moi, mais le vouvoiement dans les documents destinés aux recruteurs.</p>
+          </div>
+
+          <h3>6.4 La base de connaissances du projet</h3>
+          <p>Vous pouvez téléverser des documents, du texte ou du code : ils resteront disponibles pour toutes les conversations du projet, sans avoir à les rejoindre à chaque fois. Idéal pour un CV, un guide de style, des données de référence ou d'anciens exemples à imiter.</p>
+          <div class="callout callout-warn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>Attention</strong>La base de connaissances a une capacité limitée (de l'ordre de 200 000 « tokens », soit environ 500 pages de texte, davantage sur les plans payants). Privilégiez une poignée de documents bien choisis plutôt qu'un empilement de fichiers redondants.</div>
+          </div>
+
+          <h3>6.5 Ce qu'il faut savoir sur le fonctionnement des Projets</h3>
+          <ul>
+            <li>Chaque conversation à l'intérieur d'un projet reste indépendante des autres : elles partagent seulement la base de connaissances et les instructions communes.</li>
+            <li>Si une conclusion importante émerge dans une conversation, ajoutez-la manuellement à la base de connaissances si vous voulez qu'elle profite aux autres.</li>
+            <li>Le plan Free permet de créer jusqu'à 5 projets ; les plans payants en permettent davantage.</li>
+            <li>Un projet peut être archivé ou partagé avec des collègues sur les plans pour organisations.</li>
+          </ul>
+
+          <h3>6.6 Cas d'usage typiques pour un débutant</h3>
+          <div class="type-grid">
+            <div class="type-card"><h5>Recherche d'emploi</h5><p>CV, lettres types, offres à analyser.</p></div>
+            <div class="type-card"><h5>Mon petit commerce</h5><p>Descriptions produits, réponses aux avis clients, posts réseaux sociaux.</p></div>
+            <div class="type-card"><h5>Mémoire / thèse</h5><p>Notes de lecture, plan, chapitres en cours de rédaction.</p></div>
+            <div class="type-card"><h5>Vie de famille</h5><p>Idées de menus, planning, recherches pour un voyage.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH7 -->
+    <section id="ch7" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">07</span><h2>Les Artifacts : créer sans coder</h2></div>
+        <div class="chapter-body">
+          <p>Un Artifact est un contenu autonome et substantiel que Claude affiche dans un panneau séparé, à côté de la conversation, plutôt que noyé dans le texte de la réponse : un document, un tableau, un morceau de code, une page web interactive, un schéma.</p>
+
+          <h3>7.1 Pourquoi les Artifacts changent tout</h3>
+          <p>Avant les Artifacts, tout contenu généré restait mêlé au texte de la conversation, difficile à isoler et à faire évoluer. Avec les Artifacts, vous voyez le résultat prendre forme dans son propre espace, vous pouvez demander des modifications ciblées, comparer les versions successives, et récupérer le résultat final proprement, sans copier-coller fastidieux.</p>
+
+          <h3>7.2 Quels types d'Artifacts peut créer Claude ?</h3>
+          <div class="type-grid">
+            <div class="type-card"><h5>Documents texte / Markdown</h5><p>Rapport, article, guide, plan détaillé.</p></div>
+            <div class="type-card"><h5>Code</h5><p>Script, application, page de calcul.</p></div>
+            <div class="type-card"><h5>Pages web (HTML)</h5><p>Site vitrine, formulaire, mini-jeu, calculateur.</p></div>
+            <div class="type-card"><h5>Composants interactifs (React)</h5><p>Tableau de bord, simulateur, quiz interactif.</p></div>
+            <div class="type-card"><h5>Schémas (Mermaid)</h5><p>Organigramme, carte mentale, diagramme de processus.</p></div>
+            <div class="type-card"><h5>Images vectorielles (SVG)</h5><p>Logo simple, illustration, icône.</p></div>
+          </div>
+
+          <h3>7.3 Créer votre premier Artifact</h3>
+          <p>Vous n'avez rien de spécial à activer dans la plupart des cas : décrivez ce que vous voulez, et Claude choisit automatiquement de créer un Artifact si le contenu s'y prête. Vous pouvez aussi le demander explicitement.</p>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple</div>
+            <p>Crée-moi un tableau de suivi de mes dépenses mensuelles (loyer, courses, transport, loisirs, épargne) que je puisse consulter et modifier facilement.</p>
+          </div>
+          <p>Le résultat apparaît dans le panneau de droite. Vous pouvez ensuite demander des ajustements (« Ajoute une colonne pour la date », « Change les couleurs », « Trie par montant décroissant ») : Claude modifie l'Artifact existant plutôt que d'en repartir de zéro.</p>
+
+          <h3>7.4 Gérer les versions d'un Artifact</h3>
+          <ul>
+            <li>Chaque modification crée une nouvelle version, accessible via le sélecteur de version en bas du panneau.</li>
+            <li>Vous pouvez revenir à une version antérieure à tout moment sans perdre les versions plus récentes.</li>
+            <li>Pour les documents texte, un mode d'édition directe permet de sélectionner un passage, cliquer sur « Modifier avec Claude », et demander un changement ciblé.</li>
+          </ul>
+
+          <h3>7.5 Télécharger, copier et partager un Artifact</h3>
+          <ul>
+            <li><strong>Télécharger :</strong> récupère le fichier dans son format natif (texte, code, image…).</li>
+            <li><strong>Copier :</strong> place le contenu dans le presse-papiers pour le coller ailleurs.</li>
+            <li><strong>Publier :</strong> génère un lien public. Toute personne disposant du lien peut consulter l'Artifact ; les utilisateurs de Claude peuvent en créer leur propre copie modifiable, sans jamais altérer votre version originale.</li>
+          </ul>
+          <div class="callout callout-tip">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a6 6 0 00-4 10.5c.6.6 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.5 1-2.1A6 6 0 0012 2z"/></svg>
+            <div><strong>Astuce</strong>Pour transformer un Artifact texte en PDF sans outil externe, utilisez l'option d'impression de votre navigateur en choisissant « Enregistrer au format PDF » comme destination.</div>
+          </div>
+
+          <h3>7.6 Les Artifacts « boostés à l'IA »</h3>
+          <p>Certains Artifacts (généralement des pages web ou des applications) peuvent eux-mêmes faire appel à l'intelligence de Claude pendant leur utilisation : un quiz qui génère de nouvelles questions à la volée, un assistant de rédaction personnalisé, un jeu qui s'adapte au joueur. Ces Artifacts sont gratuits à utiliser pour les personnes à qui vous les partagez : chacun consomme son propre quota, pas le vôtre.</p>
+
+          <h3>7.7 Quand ne pas utiliser un Artifact</h3>
+          <p>Pour une réponse courte, une explication conversationnelle ou une simple liste, un Artifact n'apporte rien et alourdit inutilement l'échange. Si vous voulez explicitement l'éviter, précisez simplement « réponds directement dans le chat ».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH8 -->
+    <section id="ch8" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">08</span><h2>Personnaliser Claude</h2></div>
+        <div class="chapter-body">
+          <p>Claude.ai propose plusieurs réglages pour adapter les réponses à vos goûts, sans avoir à les répéter à chaque message.</p>
+
+          <h3>8.1 Les préférences personnelles</h3>
+          <p>Dans les réglages du compte, une section « Préférences personnelles » (ou « Style personnel ») permet d'indiquer une bonne fois pour toutes des règles générales : « réponds toujours en français », « évite les listes à puces quand ce n'est pas nécessaire », « je suis développeur, tu peux utiliser du jargon technique ». Ces préférences s'appliquent à toutes vos conversations, en dehors des Projets qui ont leurs propres instructions.</p>
+
+          <h3>8.2 La fonctionnalité Style</h3>
+          <p>Au-delà des préférences générales, Claude propose des styles de réponse (plus concis, plus détaillé, plus formel) que vous pouvez sélectionner ponctuellement pour une conversation, ou définir comme style par défaut.</p>
+
+          <h3>8.3 La mémoire</h3>
+          <p>Lorsqu'elle est activée, la mémoire permet à Claude de se souvenir d'éléments pertinents d'une conversation à l'autre (vos projets en cours, vos préférences exprimées, le contexte de votre activité), sans que vous ayez à tout redire. Vous gardez la main : vous pouvez consulter ce qui a été mémorisé, corriger une information erronée, ou désactiver entièrement la mémoire si vous préférez que chaque conversation reparte de zéro.</p>
+          <div class="callout callout-tip">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a6 6 0 00-4 10.5c.6.6 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.5 1-2.1A6 6 0 0012 2z"/></svg>
+            <div><strong>Astuce</strong>Si vous utilisez beaucoup les Projets, leur mémoire de contexte reste propre à chaque projet : ce que Claude retient dans « Recherche d'emploi » ne se mélange pas avec « Mon petit commerce ».</div>
+          </div>
+
+          <h3>8.4 Changer de modèle</h3>
+          <p>Selon votre plan, plusieurs modèles peuvent être disponibles (un modèle rapide pour les tâches simples, un modèle plus puissant pour les tâches complexes). Le sélecteur se trouve sous le champ de message ; en cas de doute, le modèle proposé par défaut convient à la grande majorité des usages quotidiens.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH9 -->
+    <section id="ch9" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">09</span><h2>Fonctionnalités complémentaires</h2></div>
+        <div class="chapter-body">
+          <h3>9.1 La recherche web</h3>
+          <p>Quand elle est activée, Claude peut consulter des pages web actuelles pour répondre à une question portant sur l'actualité, un fait récent, ou toute information susceptible d'avoir changé depuis sa date de coupure de connaissances. Les réponses appuyées sur une recherche web citent normalement leurs sources.</p>
+          <div class="example">
+            <div class="example-label"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Exemple</div>
+            <p>Cherche sur le web les dernières actualités concernant [un sujet précis] et résume-moi les trois points les plus importants, avec les sources.</p>
+          </div>
+
+          <h3>9.2 Les commandes rapides</h3>
+          <p>En tapant « / » dans le champ de message, un menu de commandes rapides s'affiche, donnant un accès direct à certaines fonctions. Un bon réflexe pour découvrir les raccourcis proposés à un instant donné.</p>
+
+          <h3>9.3 Les connecteurs</h3>
+          <p>Sur certains plans, Claude peut se connecter à des services tiers (Google Drive, un gestionnaire de tâches…) pour aller chercher directement l'information pertinente plutôt que de vous demander de la copier-coller. Ces connexions se configurent dans les réglages et nécessitent votre autorisation explicite pour chaque service.</p>
+
+          <h3>9.4 L'analyse de données</h3>
+          <p>Claude peut exécuter du code pour traiter un fichier de données (CSV, Excel) : calculs, tris, graphiques. Il suffit de joindre le fichier et de décrire l'analyse souhaitée ; le résultat (souvent un Artifact) inclut fréquemment un graphique ou un tableau de synthèse.</p>
+
+          <h3>9.5 Pour aller plus loin : Cowork, API et Claude Code</h3>
+          <p>Cette formation se concentre volontairement sur le chat, les Projets et les Artifacts. Une fois ces bases maîtrisées, sachez que Claude propose aussi <strong>Claude Cowork</strong> (un agent capable de mener des tâches longues et autonomes, avec accès à vos fichiers et au web), une <strong>API</strong> pour les développeurs, et <strong>Claude Code</strong> pour les usages de programmation avancés. Ces outils reposent sur les mêmes principes de base que vous venez d'apprendre.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH10 -->
+    <section id="ch10" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">10</span><h2>Confidentialité, sécurité et bon usage</h2></div>
+        <div class="chapter-body">
+          <h3>10.1 Que deviennent vos données ?</h3>
+          <p>Consultez toujours la politique de confidentialité officielle d'Anthropic pour les détails exacts et à jour, ceux-ci pouvant évoluer. En règle générale, les paramètres de compte permettent de contrôler si vos conversations peuvent être utilisées pour améliorer les modèles, et un export complet de vos données est possible depuis les réglages.</p>
+
+          <h3>10.2 Bonnes pratiques de prudence</h3>
+          <ul>
+            <li>Évitez de partager des mots de passe, des numéros de carte bancaire complets, ou des données médicales sensibles dans une conversation, sauf nécessité claire et cadre approprié.</li>
+            <li>Pour un document professionnel confidentiel, vérifiez au préalable les règles de votre entreprise concernant l'usage d'outils d'IA externes.</li>
+            <li>Ne considérez jamais une réponse de Claude comme un avis juridique, médical ou financier définitif : utilisez-la comme point de départ, puis validez auprès d'un professionnel qualifié.</li>
+            <li>Vérifiez les faits, chiffres et citations précises avant de les réutiliser tels quels, en particulier dans un contexte professionnel ou académique.</li>
+          </ul>
+
+          <h3>10.3 Utiliser Claude de façon responsable</h3>
+          <p>Claude est conçu pour refuser certaines demandes (contenu dangereux, illégal, ou nuisible) : ce n'est pas un bug mais une protection. Si un refus vous semble injustifié pour un usage légitime, vous pouvez reformuler votre demande en donnant plus de contexte, ou utiliser le bouton de retour (pouce vers le bas) pour signaler la réponse à Anthropic.</p>
+
+          <h3>10.4 Signaler un problème</h3>
+          <p>En cas de souci technique, de question sur votre abonnement, ou de contenu problématique, le centre d'aide de Claude (<strong>support.claude.com</strong>) propose un assistant de support ainsi qu'un accès à une messagerie d'assistance humaine si nécessaire.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH11 : 20 PROMPTS -->
+    <section id="ch11" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">11</span><h2>20 prompts prêts à l'emploi pour démarrer</h2></div>
+        <div class="chapter-body" style="max-width:none;">
+          <p style="max-width:74ch;">Copiez, adaptez et envoyez directement ces exemples pour vous entraîner sur des cas concrets. Filtrez par catégorie ou copiez le texte d'un clic.</p>
+
+          <div class="filters" id="filters" role="group" aria-label="Filtrer les prompts par catégorie">
+            <button class="chip active" data-filter="Tous">Tous</button>
+            <button class="chip" data-filter="Écriture">Écriture</button>
+            <button class="chip" data-filter="Résumé">Résumé</button>
+            <button class="chip" data-filter="Apprentissage">Apprentissage</button>
+            <button class="chip" data-filter="Organisation">Organisation</button>
+            <button class="chip" data-filter="Carrière">Carrière</button>
+            <button class="chip" data-filter="Créativité">Créativité</button>
+            <button class="chip" data-filter="Analyse">Analyse</button>
+            <button class="chip" data-filter="Communication">Communication</button>
+            <button class="chip" data-filter="Code">Code</button>
+            <button class="chip" data-filter="Outils">Outils</button>
+            <button class="chip" data-filter="Recherche">Recherche</button>
+            <button class="chip" data-filter="Réflexion">Réflexion</button>
+          </div>
+
+          <div class="prompt-grid" id="promptGrid">
+            <!-- prompts injected structurally below -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH12 : GLOSSAIRE -->
+    <section id="ch12" class="chapter">
+      <div class="container">
+        <div class="chapter-head"><span class="chapter-num">12</span><h2>Glossaire</h2></div>
+        <div class="chapter-body" style="max-width:none;">
+          <dl class="glossary-grid">
+            <div class="gloss-item"><dt>Artifact</dt><dd>Contenu autonome (document, code, page web, schéma…) que Claude affiche dans un panneau séparé de la conversation, modifiable et réutilisable.</dd></div>
+            <div class="gloss-item"><dt>Chat / Conversation</dt><dd>Un échange de messages avec Claude, avec son propre historique et sa propre mémoire de contexte.</dd></div>
+            <div class="gloss-item"><dt>Contexte</dt><dd>L'ensemble des informations disponibles pour Claude au moment de répondre : la conversation en cours, les documents joints, et pour un Projet, sa base de connaissances.</dd></div>
+            <div class="gloss-item"><dt>Fenêtre de contexte</dt><dd>La quantité maximale d'information (texte, documents) que Claude peut prendre en compte en une fois dans une conversation.</dd></div>
+            <div class="gloss-item"><dt>Mémoire</dt><dd>Fonctionnalité permettant à Claude de se souvenir d'éléments pertinents d'une conversation à l'autre.</dd></div>
+            <div class="gloss-item"><dt>Modèle</dt><dd>La version de Claude utilisée pour générer les réponses (par exemple un modèle rapide ou un modèle plus puissant pour les tâches complexes).</dd></div>
+            <div class="gloss-item"><dt>Prompt</dt><dd>Le message ou l'instruction que vous envoyez à Claude.</dd></div>
+            <div class="gloss-item"><dt>Projet</dt><dd>Espace de travail autonome regroupant des conversations, une base de connaissances et des instructions propres à un sujet.</dd></div>
+            <div class="gloss-item"><dt>RAG (recherche augmentée)</dt><dd>Technique permettant à un Projet de gérer une grande quantité de documents en n'allant chercher que les passages pertinents pour chaque question.</dd></div>
+            <div class="gloss-item"><dt>Recherche web</dt><dd>Fonctionnalité permettant à Claude de consulter des pages web actuelles pour répondre avec des informations récentes et sourcées.</dd></div>
+            <div class="gloss-item"><dt>Style</dt><dd>Réglage définissant le ton et le format général des réponses de Claude.</dd></div>
+            <div class="gloss-item"><dt>Token</dt><dd>Unité de mesure du texte traitée par Claude (approximativement un mot ou une partie de mot), utilisée pour évaluer la taille d'un texte ou d'une limite d'usage.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH13 : CONCLUSION -->
+    <section id="ch13" class="tight">
+      <div class="container">
+        <div class="conclusion">
+          <span class="eyebrow" style="color:#8FC7BE;">Chapitre 13</span>
+          <h2>Conclusion et ressources</h2>
+          <p>Vous disposez maintenant de tout ce qu'il faut pour utiliser claude.ai en autonomie : créer un compte et choisir un plan adapté, formuler des demandes claires et itérer dessus, joindre des documents et des images, organiser votre travail avec les Projets, et créer des documents ou mini-outils avec les Artifacts.</p>
+          <p>La meilleure façon de progresser désormais est la pratique régulière : reprenez les 20 prompts du chapitre 11, adaptez-les à votre propre situation, et n'hésitez pas à corriger Claude en cours de route plutôt que de recommencer à zéro.</p>
+          <div class="resources">
+            <span class="resource-pill"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg>Centre d'aide — support.claude.com</span>
+            <span class="resource-pill"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Tarifs à jour — claude.com/pricing</span>
+            <span class="resource-pill"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v14H8l-4 4z"/></svg>Actualités — anthropic.com/news</span>
+            <span class="resource-pill"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>Prompt engineering — docs.claude.com</span>
+          </div>
+          <p style="margin-top:2rem; font-family:'Fraunces',serif; font-style:italic; font-size:1.2rem; color:#F2EFE4;">Bonne exploration de Claude !</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site">
+  <div class="container">
+    <p>La Formation Complète Claude.ai — Guide indépendant pour grands débutants, édition de juillet 2026. Claude et Claude.ai sont des produits d'Anthropic.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mobile spine toggle
+  var spine = document.getElementById('spine');
+  var toggle = document.getElementById('menuToggle');
+  toggle.addEventListener('click', function(){
+    var open = spine.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  spine.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 860){ spine.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+    });
+  });
+
+  // Active section + progress
+  var items = Array.prototype.slice.call(document.querySelectorAll('.spine-item'));
+  var sections = items.map(function(it){
+    var href = it.querySelector('a').getAttribute('href').slice(1);
+    return document.getElementById(href);
+  });
+  var fill = document.getElementById('spineFill');
+
+  function onScroll(){
+    var scrollY = window.scrollY + 140;
+    var activeIdx = 0;
+    for(var i=0;i<sections.length;i++){
+      if(sections[i] && sections[i].offsetTop <= scrollY){ activeIdx = i; }
+    }
+    items.forEach(function(it,i){ it.classList.toggle('active', i===activeIdx); });
+
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(100, Math.max(0,(window.scrollY/docHeight)*100)) : 0;
+    fill.style.width = pct + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Prompts data
+  var prompts = [
+    ["Écriture","Rédige un e-mail pour annoncer un retard de livraison à un client, ton professionnel et rassurant, 100 mots maximum."],
+    ["Écriture","Corrige l'orthographe, la grammaire et la ponctuation du texte suivant, sans changer le style : [collez votre texte]."],
+    ["Résumé","Résume ce document en 5 points clés, puis liste les questions qu'il laisse en suspens : [joignez le fichier]."],
+    ["Apprentissage","Explique-moi [un concept] comme si j'avais 12 ans, avec un exemple concret du quotidien."],
+    ["Apprentissage","Fais-moi un quiz de 10 questions sur [un sujet] pour tester mes connaissances, avec les réponses à la fin."],
+    ["Organisation","Crée-moi un planning de semaine type pour concilier [contrainte 1] et [contrainte 2]."],
+    ["Organisation","Transforme cette liste de tâches en un plan priorisé par urgence et importance : [collez la liste]."],
+    ["Carrière","Analyse mon CV (joint) par rapport à cette offre d'emploi (collée) et indique les points à renforcer."],
+    ["Carrière","Prépare-moi 5 questions probables pour un entretien de [poste visé], avec un plan de réponse pour chacune."],
+    ["Créativité","Propose-moi 10 idées de noms pour [un projet/produit], avec une courte justification pour chacun."],
+    ["Créativité","Écris une courte histoire (300 mots) dans le style [genre], avec comme personnage principal [description]."],
+    ["Analyse","Voici un tableau de dépenses (fichier joint) : identifie les postes qui augmentent le plus et propose 3 pistes d'économie."],
+    ["Analyse","Compare ces deux options et présente un tableau avantages/inconvénients : [option A] vs [option B]."],
+    ["Communication","Rédige 3 versions d'un post pour les réseaux sociaux annonçant [événement] : une courte, une plus détaillée, une humoristique."],
+    ["Communication","Reformule ce message pour qu'il soit plus diplomate sans perdre en fermeté : [collez le message]."],
+    ["Code","Explique ligne par ligne ce que fait ce code, en français simple : [collez le code]."],
+    ["Code","Crée une page web simple avec un formulaire de contact (nom, e-mail, message) et un bouton d'envoi."],
+    ["Outils","Crée-moi un tableau de suivi de mes objectifs mensuels que je peux cocher au fur et à mesure."],
+    ["Recherche","Cherche sur le web les avis récents sur [produit/service] et résume les points positifs et négatifs les plus cités."],
+    ["Réflexion","Je dois choisir entre [option A] et [option B]. Pose-moi les questions nécessaires pour m'aider à trancher."]
+  ];
+
+  var grid = document.getElementById('promptGrid');
+  prompts.forEach(function(p, idx){
+    var card = document.createElement('div');
+    card.className = 'prompt-card';
+    card.dataset.cat = p[0];
+    card.innerHTML =
+      '<div class="prompt-card-top"><span class="prompt-tag">'+p[0]+'</span></div>'+
+      '<p class="prompt-text">'+(idx+1)+'. '+p[1]+'</p>'+
+      '<button class="copy-btn" type="button" aria-label="Copier le prompt">'+
+        '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>'+
+        '<span class="copy-label">Copier</span>'+
+      '</button>';
+    grid.appendChild(card);
+
+    var btn = card.querySelector('.copy-btn');
+    var label = card.querySelector('.copy-label');
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(p[1]).then(function(){
+        btn.classList.add('copied');
+        label.textContent = 'Copié !';
+        setTimeout(function(){ btn.classList.remove('copied'); label.textContent = 'Copier'; }, 1800);
+      }).catch(function(){
+        label.textContent = 'Non disponible';
+      });
+    });
+  });
+
+  // Filters
+  var chips = document.querySelectorAll('#filters .chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var filter = chip.dataset.filter;
+      document.querySelectorAll('.prompt-card').forEach(function(card){
+        card.style.display = (filter === 'Tous' || card.dataset.cat === filter) ? 'flex' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
